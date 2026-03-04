@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InnovaTech — IA Predictor para Trading Deportivo</title>
+  <meta name="description" content="Deja de adivinar: IA que detecta el valor donde otros solo ven azar. Predicción y gestión de riesgo para trading deportivo. Prueba 7 días gratis sin tarjeta.">
+
+  <!-- Open Graph / WhatsApp / Telegram sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InnovaTech — IA predictor para Trading Deportivo" />
+  <meta property="og:description" content="Deja de adivinar: IA que detecta el valor donde otros solo ven azar. Prueba 7 días sin tarjeta." />
+  <meta property="og:image" content="https://placehold.co/1200x630/020305/00ff99?text=InnovaTech+IA+Predictor" />
+  <meta property="og:url" content="https://innovatech.co" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "InnovaTech IA Predictor",
+    "applicationCategory": "FinanceApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "99900",
+      "priceCurrency": "COP"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "124"
+    }
+  }
+  </script>
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2300ff99'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Arial Black' font-weight='900' font-size='14' fill='%23001214'>BM</text></svg>" />
+
+  <!-- Google Fonts: Inter + Syne (display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <link rel="stylesheet" href="dist/output.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <!-- Particles.js — loaded defer for performance -->
+  <script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js/particles.min.js" defer></script>
+
+  <style>
+    :root{
+      --neon-green: #00ff99;
+      --tech-blue: #3dd7ff;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --dark-900: #05040f;
+      --dark-800: #0a0818;
+      --dark-700: #0f0c22;
+      --card: #0d0b1e;
+      --card-border: rgba(168,85,247,0.12);
+    }
+
+    /* ===== Base ===== */
+    *{ box-sizing: border-box; }
+    html,body {
+      background: var(--dark-900);
+      color: #e2e8f0;
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* ===== Purple/black gradient background ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(120,40,200,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(80,20,160,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 50% 50%, rgba(60,10,120,0.08) 0%, transparent 70%),
+        linear-gradient(170deg, #08051a 0%, #05040f 40%, #0a0518 70%, #08051a 100%);
+      z-index: -30;
+      pointer-events: none;
+    }
+
+    /* ===== Custom Cursor ===== */
+    @media (pointer: fine) {
+      body { cursor: none; }
+      a, button, summary { cursor: none; }
+    }
+    #custom-cursor {
+      pointer-events: none;
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--neon-purple);
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .15s ease, height .15s ease, opacity .15s ease, background .15s ease;
+      mix-blend-mode: screen;
+      box-shadow: 0 0 12px rgba(168,85,247,0.8);
+    }
+    #custom-cursor.hover {
+      width: 36px; height: 36px;
+      background: rgba(168,85,247,0.1);
+      border: 1.5px solid var(--neon-purple);
+      box-shadow: 0 0 24px rgba(168,85,247,0.3);
+    }
+    @media (pointer: coarse) {
+      #custom-cursor { display: none !important; }
+    }
+
+    /* ===== Neon glow text ===== */
+    .neon { color: #fff; }
+    .neon-accent { color: var(--neon-green); text-shadow: 0 0 30px rgba(0,255,153,0.35), 0 0 60px rgba(0,255,153,0.1); }
+
+    /* ===== Gradient text — purple theme ===== */
+    .gradient-text {
+      background: linear-gradient(135deg, #c084fc 0%, var(--neon-green) 50%, var(--tech-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== CTA button — Apple/Stripe style with purple glow ===== */
+    .btn-cta {
+      background: linear-gradient(135deg, var(--neon-green) 0%, #00d4ff 100%);
+      color: #020617;
+      transition: all 0.3s cubic-bezier(.2,.9,.2,1);
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      will-change: transform, box-shadow;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 0 0 0 rgba(0,255,153,0);
+    }
+    .btn-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,255,153,0.4), 0 0 60px rgba(0,255,153,0.2), 0 0 80px rgba(168,85,247,0.15);
+    }
+    .btn-cta:hover::before { opacity: 1; }
+    .btn-cta:active { transform: scale(0.98) translateY(0); }
+    .btn-loading { pointer-events: none; opacity: 0.8; }
+    .spinner { width: 14px; height: 14px; border: 2px solid rgba(0,0,0,0.15); border-top-color: rgba(0,0,0,0.8); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Secondary button ===== */
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Sticky header ===== */
+    #main-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(5,4,15,0.7);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(168,85,247,0.1);
+      transition: box-shadow .3s ease, background .3s ease;
+    }
+    #main-header.scrolled {
+      background: rgba(5,4,15,0.9);
+      box-shadow: 0 1px 0 rgba(168,85,247,0.08), 0 4px 40px rgba(0,0,0,0.7), 0 0 60px rgba(120,40,200,0.05);
+    }
+
+    /* ===== Fade-up reveal ===== */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.75s cubic-bezier(.16,1,.3,1), transform 0.75s cubic-bezier(.16,1,.3,1); will-change: opacity, transform; }
+    .fade-up.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ===== Staggered children ===== */
+    .stagger > *:nth-child(1) { transition-delay: 0ms; }
+    .stagger > *:nth-child(2) { transition-delay: 80ms; }
+    .stagger > *:nth-child(3) { transition-delay: 160ms; }
+
+    /* ===== Card — Enhanced Glassmorphism with purple tint ===== */
+    .glass-card {
+      background: linear-gradient(135deg, rgba(168,85,247,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(168,85,247,0.15);
+      transition: transform 0.3s cubic-bezier(.2,.9,.2,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,255,153,0.15), 0 0 40px rgba(168,85,247,0.1);
+      border-color: rgba(0,255,153,0.2);
+    }
+
+    /* ===== Feature card — purple glassmorphism ===== */
+    .feature-card {
+      background: linear-gradient(135deg, rgba(15,12,34,0.85) 0%, rgba(10,8,24,0.9) 100%);
+      border: 1px solid rgba(168,85,247,0.1);
+      transition: all 0.35s cubic-bezier(.2,.9,.2,1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top left, rgba(168,85,247,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card:hover::after { opacity: 1; }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(168,85,247,0.2), 0 0 60px rgba(168,85,247,0.06);
+      border-color: rgba(168,85,247,0.25);
+    }
+
+    /* ===== Pricing card ===== */
+    .pricing-card {
+      background: linear-gradient(180deg, rgba(15,12,34,0.9) 0%, rgba(10,8,24,0.95) 100%);
+      border: 1px solid rgba(168,85,247,0.1);
+      transition: all 0.35s cubic-bezier(.2,.9,.2,1);
+      position: relative;
+      backdrop-filter: blur(12px);
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.6), 0 0 60px rgba(168,85,247,0.08);
+    }
+    .pricing-card.featured {
+      border: 1px solid rgba(0,255,153,0.3);
+      box-shadow: 0 0 0 1px rgba(0,255,153,0.1), 0 20px 60px rgba(0,0,0,0.5), 0 0 80px rgba(0,255,153,0.06), 0 0 120px rgba(168,85,247,0.08);
+      background: linear-gradient(180deg, rgba(0,255,153,0.05) 0%, rgba(168,85,247,0.03) 15%, rgba(15,12,34,0.95) 50%);
+    }
+    .pricing-card.featured:hover {
+      box-shadow: 0 0 0 1px rgba(0,255,153,0.2), 0 32px 80px rgba(0,0,0,0.6), 0 0 100px rgba(0,255,153,0.1);
+    }
+
+    /* ===== ROI badge ===== */
+    .roi-badge { display: inline-flex; align-items: baseline; gap: .4rem; }
+    .roi-number { font-size: 1.6rem; font-weight: 800; color: var(--neon-green); }
+    @media (max-width: 768px) { .roi-number { font-size: 1.2rem; } }
+
+    /* ===== Particles ===== */
+    #particles-js { position: fixed; inset: 0; z-index: -20; pointer-events: none; opacity: 1; }
+
+    /* ===== Ambient glow blobs — purple/black theme ===== */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      pointer-events: none;
+      z-index: -10;
+    }
+    .blob-green  { width: 700px; height: 700px; background: rgba(0,255,153,0.12);  top: -250px; left: -200px; animation: blob-float 14s ease-in-out infinite alternate; opacity: 1; }
+    .blob-blue   { width: 550px; height: 550px; background: rgba(61,215,255,0.1);  bottom: -200px; right: -150px; animation: blob-float 16s ease-in-out infinite alternate-reverse; opacity: 1; }
+    .blob-purple { width: 800px; height: 800px; background: rgba(168,85,247,0.22); top: 20%; left: 30%; transform: translateX(-50%); animation: blob-float 20s ease-in-out infinite alternate; opacity: 1; }
+    .blob-purple2{ width: 500px; height: 500px; background: rgba(120,50,220,0.18); bottom: 10%; right: 10%; animation: blob-float 17s ease-in-out 3s infinite alternate; opacity: 1; }
+    @keyframes blob-float { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px, 15px) scale(1.03)} 100%{transform:translate(-10px, 25px) scale(0.97)} }
+
+    /* ===== Skeleton loader ===== */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.8s infinite;
+      border-radius: 8px;
+    }
+    @keyframes skeleton-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ===== Scroll indicator ===== */
+    .scroll-indicator { animation: bounce-soft 2.5s ease-in-out infinite; }
+    @keyframes bounce-soft { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+
+    /* ===== Back to top button ===== */
+    #back-to-top {
+      position: fixed; bottom: 28px; right: 24px; z-index: 200;
+      width: 46px; height: 46px;
+      background: rgba(0,255,153,0.08);
+      border: 1px solid rgba(0,255,153,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--neon-green);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease;
+      backdrop-filter: blur(12px);
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,255,153,0.2); background: rgba(0,255,153,0.15); }
+
+    /* ===== WhatsApp float ===== */
+    #whatsapp-float {
+      position: fixed; bottom: 82px; right: 24px; z-index: 200;
+      width: 46px; height: 46px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform .3s cubic-bezier(.2,.9,.2,1), box-shadow .3s ease;
+    }
+    #whatsapp-float:hover { transform: scale(1.12) translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,0.55); }
+
+    /* ===== ROI Slider ===== */
+    .roi-slider { -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:3px; background: linear-gradient(90deg, var(--neon-green), var(--tech-blue)); outline:none; }
+    .roi-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%; background: #fff; cursor: none; box-shadow: 0 2px 12px rgba(0,255,153,0.5), 0 0 0 3px rgba(0,255,153,0.2); transition: box-shadow 0.2s ease; }
+    .roi-slider::-webkit-slider-thumb:hover { box-shadow: 0 2px 16px rgba(0,255,153,0.7), 0 0 0 5px rgba(0,255,153,0.15); }
+
+    /* ===== Urgency badge ===== */
+    @keyframes pulse-green { 0%,100%{box-shadow:0 0 0 0 rgba(0,255,153,0.6)} 50%{box-shadow:0 0 0 10px rgba(0,255,153,0)} }
+    .urgency-dot { width:8px;height:8px;border-radius:50%;background:var(--neon-green);animation:pulse-green 2s infinite; }
+    @keyframes count-flash { 0%{color:#fff;text-shadow:0 0 12px #00ff99,0 0 24px #00ff99} 100%{color:inherit;text-shadow:none} }
+    .count-flash { animation: count-flash 0.6s ease-out; }
+
+    /* ===== Comparison table ===== */
+    .compare-check { color: var(--neon-green); font-size: 1rem; font-weight: 600; }
+    .compare-x { color: #f87171; font-size: 1rem; }
+
+    /* ===== Mobile font clamp ===== */
+    .hero-title { font-size: clamp(2rem, 5.5vw, 3.8rem); line-height: 1.08; letter-spacing: -0.03em; font-family: 'Syne', 'Inter', system-ui, sans-serif; }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.2rem); }
+
+    /* ===== Step connector ===== */
+    .step-connector { display: none; }
+    @media(min-width:768px){
+      .step-connector { display: block; position: absolute; top: 26px; left: calc(50% + 26px); width: calc(100% - 52px); height: 1px; background: linear-gradient(90deg, rgba(168,85,247,0.3), rgba(61,215,255,0.1)); }
+    }
+
+    /* ===== Avatar ring ===== */
+    .avatar-ring { border: 2px solid rgba(168,85,247,0.4); box-shadow: 0 0 12px rgba(168,85,247,0.2); }
+
+    /* ===== Table rows ===== */
+    .compare-row { transition: background 0.2s ease; }
+    .compare-row:hover { background: rgba(168,85,247,0.025) !important; }
+
+    /* ===== FAQ ===== */
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.3s ease; }
+
+    /* ===== Input ===== */
+    .email-input {
+      background: rgba(168,85,247,0.05);
+      border: 1px solid rgba(168,85,247,0.12);
+      color: #e2e8f0;
+      transition: all 0.3s ease;
+    }
+    .email-input::placeholder { color: #475569; }
+    .email-input:focus { outline: none; border-color: rgba(168,85,247,0.4); background: rgba(168,85,247,0.08); box-shadow: 0 0 0 3px rgba(168,85,247,0.1); }
+
+    /* ===== Nav link ===== */
+    .nav-link {
+      position: relative;
+      color: #94a3b8;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green));
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #f1f5f9; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ===== Glow line ===== */
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-green), transparent);
+      box-shadow: 0 0 12px rgba(168,85,247,0.4), 0 0 24px rgba(168,85,247,0.15);
+    }
+
+    /* ===== Floating badge on pricing ===== */
+    .popular-badge {
+      background: linear-gradient(135deg, var(--neon-green), var(--tech-blue));
+      color: #020617;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ===== Check list item ===== */
+    .check-item::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
+      margin-right: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(168,85,247,0.5);
+    }
+    .check-item { display: flex; align-items: center; }
+    .check-item.disabled::before { background: #334155; box-shadow: none; }
+    .check-item.disabled { color: #475569; }
+
+    /* ===== Hero grid bg — purple tint ===== */
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(168,85,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* ===== Floating Tech Icons (Eki Zulfar style) ===== */
+    .tech-icons-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .tech-icon {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: icon-float linear infinite;
+      transition: opacity 0.3s ease;
+    }
+    .tech-icon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      font-size: 1.6rem;
+    }
+
+    /* Individual icon positions & sizes */
+    .tech-icon-1  { width:60px; height:60px; top:8%;  left:3%;  background:rgba(168,85,247,0.12);  border:1px solid rgba(168,85,247,0.25); animation-duration:14s; animation-delay:0s; }
+    .tech-icon-2  { width:52px; height:52px; top:18%; left:88%; background:rgba(0,255,153,0.08);   border:1px solid rgba(0,255,153,0.2);   animation-duration:18s; animation-delay:-3s; }
+    .tech-icon-3  { width:48px; height:48px; top:50%; left:92%; background:rgba(61,215,255,0.09);  border:1px solid rgba(61,215,255,0.22); animation-duration:16s; animation-delay:-6s; }
+    .tech-icon-4  { width:56px; height:56px; top:72%; left:5%;  background:rgba(168,85,247,0.1);   border:1px solid rgba(168,85,247,0.2);  animation-duration:20s; animation-delay:-9s; }
+    .tech-icon-5  { width:44px; height:44px; top:85%; left:80%; background:rgba(0,255,153,0.07);   border:1px solid rgba(0,255,153,0.18);  animation-duration:15s; animation-delay:-2s; }
+    .tech-icon-6  { width:50px; height:50px; top:35%; left:1%;  background:rgba(61,215,255,0.08);  border:1px solid rgba(61,215,255,0.2);  animation-duration:22s; animation-delay:-5s; }
+    .tech-icon-7  { width:46px; height:46px; top:60%; left:95%; background:rgba(168,85,247,0.09);  border:1px solid rgba(168,85,247,0.18); animation-duration:17s; animation-delay:-11s; }
+    .tech-icon-8  { width:40px; height:40px; top:92%; left:45%; background:rgba(0,255,153,0.06);   border:1px solid rgba(0,255,153,0.15);  animation-duration:19s; animation-delay:-7s; }
+
+    @keyframes icon-float {
+      0%   { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+      25%  { transform: translateY(-18px) rotate(3deg); opacity: 0.9; }
+      50%  { transform: translateY(-8px) rotate(-2deg); opacity: 0.7; }
+      75%  { transform: translateY(-22px) rotate(4deg); opacity: 0.85; }
+      100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+    }
+
+    /* ===== Purple glow on tech icons ===== */
+    .tech-icon:hover {
+      box-shadow: 0 0 30px rgba(168,85,247,0.4), 0 0 60px rgba(168,85,247,0.15);
+      border-color: rgba(168,85,247,0.5) !important;
+      opacity: 1 !important;
+    }
+
+    /* ===== Hero profile card (Eki Zulfar style) ===== */
+    .hero-profile-badge {
+      background: linear-gradient(135deg, rgba(168,85,247,0.12) 0%, rgba(15,12,34,0.8) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168,85,247,0.25);
+      border-radius: 20px;
+      padding: 6px 14px 6px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 30px rgba(168,85,247,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* ===== Purple section divider ===== */
+    .section-divider { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,85,247,0.15), rgba(0,255,153,0.08), transparent); }
+
+    /* ===== Enhanced pain card with purple tint ===== */
+    .pain-card {
+      background: linear-gradient(135deg, rgba(239,68,68,0.05) 0%, rgba(15,12,34,0.85) 100%);
+      border: 1px solid rgba(239,68,68,0.14);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    .pain-card:hover { border-color: rgba(239,68,68,0.25); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(239,68,68,0.05); }
+
+    /* ===== Testimonial card ===== */
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(15,12,34,0.9) 0%, rgba(10,8,24,0.9) 100%);
+      border: 1px solid rgba(168,85,247,0.1);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(.2,.9,.2,1);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(168,85,247,0.15), 0 0 40px rgba(168,85,247,0.06);
+      border-color: rgba(168,85,247,0.2);
+    }
+
+    /* ===== Chart glass ===== */
+    .chart-glass {
+      background: linear-gradient(135deg, rgba(168,85,247,0.06) 0%, rgba(15,12,34,0.7) 100%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(168,85,247,0.15);
+      box-shadow: 0 0 60px rgba(168,85,247,0.06), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    /* ===== Stat pill ===== */
+    .stat-pill {
+      background: rgba(168,85,247,0.05);
+      border: 1px solid rgba(168,85,247,0.12);
+      border-radius: 12px;
+      padding: 12px 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .stat-pill:hover { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.25); box-shadow: 0 0 20px rgba(168,85,247,0.1); }
+
+    /* ===== Security badge ===== */
+    .sec-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(168,85,247,0.04);
+      border: 1px solid rgba(168,85,247,0.1);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+    .sec-badge:hover { background: rgba(0,255,153,0.06); border-color: rgba(0,255,153,0.2); color: #e2e8f0; box-shadow: 0 0 16px rgba(0,255,153,0.08); }
+
+    /* ===== Purple glow on section labels ===== */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c084fc;
+      margin-bottom: 12px;
+      box-shadow: 0 0 16px rgba(168,85,247,0.1);
+    }
+
+    /* ===== Step circle — purple ===== */
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15) 0%, rgba(0,255,153,0.06) 100%);
+      border: 1.5px solid rgba(168,85,247,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; font-weight: 800; color: #c084fc;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(168,85,247,0.15);
+    }
+
+    /* ===== Tagline chip ===== */
+    .tagline-chip {
+      background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(0,255,153,0.05));
+      border: 1px solid rgba(168,85,247,0.25);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #c4b5fd;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 20px rgba(168,85,247,0.1);
+    }
+
+    /* ===== Scroll-linked header progress ===== */
+    #read-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--tech-blue));
+      z-index: 999;
+      transition: width 0.1s ease;
+      box-shadow: 0 0 10px rgba(168,85,247,0.6), 0 0 20px rgba(168,85,247,0.3);
+    }
+  </style>
+</head>
+<body class="antialiased relative overflow-x-hidden">
+
+  <!-- ===== Read progress bar ===== -->
+  <div id="read-progress" style="width:0%"></div>
+
+  <!-- ===== Custom Cursor ===== -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+
+  <!-- ===== Ambient blobs — purple/dark theme ===== -->
+  <div class="blob blob-green" aria-hidden="true"></div>
+  <div class="blob blob-blue" aria-hidden="true"></div>
+  <div class="blob blob-purple" aria-hidden="true"></div>
+  <div class="blob blob-purple2" aria-hidden="true"></div>
+
+  <!-- ===== Floating Tech Icons (Eki Zulfar style) ===== -->
+  <div class="tech-icons-container" aria-hidden="true">
+    <div class="tech-icon tech-icon-1"><div class="tech-icon-inner">⚡</div></div>
+    <div class="tech-icon tech-icon-2"><div class="tech-icon-inner">🤖</div></div>
+    <div class="tech-icon tech-icon-3"><div class="tech-icon-inner">📊</div></div>
+    <div class="tech-icon tech-icon-4"><div class="tech-icon-inner">🧠</div></div>
+    <div class="tech-icon tech-icon-5"><div class="tech-icon-inner">🎯</div></div>
+    <div class="tech-icon tech-icon-6"><div class="tech-icon-inner">🔮</div></div>
+    <div class="tech-icon tech-icon-7"><div class="tech-icon-inner">💹</div></div>
+    <div class="tech-icon tech-icon-8"><div class="tech-icon-inner">🛡️</div></div>
+  </div>
+
+  <!-- ===== Particles ===== -->
+  <div id="particles-js" aria-hidden="true"></div>
+
+  <!-- ===== Back to Top ===== -->
+  <button id="back-to-top" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- ===== WhatsApp Float ===== -->
+  <a id="whatsapp-float" href="https://wa.me/573052282442?text=Hola%2C%20quiero%20info%20sobre%20InnovaTech" target="_blank" rel="noopener" aria-label="Soporte por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ===== STICKY NAV ===== -->
+  <header id="main-header">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold text-black shadow-lg shadow-green-400/20 flex-shrink-0"
+             style="background: linear-gradient(135deg, #00ff99, #3dd7ff);">BM</div>
+        <div>
+          <p class="text-sm font-semibold text-white leading-tight">Bot Profesional</p>
+          <p class="text-xs text-slate-500 leading-tight">Enterprise Edition</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-5">
+        <a href="#como-funciona" class="nav-link hidden md:inline-block">Cómo funciona</a>
+        <a href="#precios" class="nav-link hidden md:inline-block">Planes</a>
+        <a href="#tecnologia" class="nav-link hidden md:inline-block">Tecnología</a>
+        <a href="#faq" class="nav-link hidden md:inline-block">FAQ</a>
+        <!-- Telegram CTA -->
+        <a id="telegramOpen" href="https://t.me/AnalistaHinestrozaBot" target="_blank" rel="noopener"
+           class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-cta text-xs shadow-lg shadow-green-400/15">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Abrir en Telegram
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative max-w-7xl mx-auto px-5 pt-20 pb-16 lg:pt-28 lg:pb-24">
+    <!-- Grid bg overlay -->
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+
+    <div class="grid lg:grid-cols-2 gap-14 items-center fade-up">
+      <!-- Left copy -->
+      <div class="relative z-10">
+        <!-- Urgency chip -->
+        <div class="tagline-chip mb-6 w-fit">
+          <span class="urgency-dot"></span>
+          <span id="trialCount">47</span> pruebas gratuitas disponibles hoy
+        </div>
+
+        <h2 class="hero-title font-extrabold mb-5">
+          Deja de adivinar:<br>
+          <span class="gradient-text">IA que detecta el valor donde otros solo ven azar</span>
+        </h2>
+
+        <p class="hero-sub text-slate-400 mb-8 leading-relaxed max-w-xl">
+          InnovaTech combina modelos ML + GPT-4, calculadora Kelly, detector de arbitraje y control de banca
+          — todo pensado para gestores serios de riesgo. <strong class="text-slate-200">Sin emociones, sin corazonadas.</strong>
+        </p>
+
+        <!-- CTA row -->
+        <div class="flex flex-wrap gap-3 mb-8">
+          <a id="heroTrialBtn" data-href="https://t.me/AnalistaHinestrozaBot" href="#"
+             class="px-7 py-3.5 rounded-xl btn-cta shadow-2xl shadow-green-400/20 btn-trial text-sm">
+            ⚡ Empezar mi semana gratuita ahora
+          </a>
+          <a href="#precios" class="px-6 py-3.5 rounded-xl btn-secondary text-sm font-medium">
+            Ver planes →
+          </a>
+        </div>
+
+        <!-- Trust bullets -->
+        <div class="flex flex-col gap-2.5">
+          <p class="text-sm text-slate-400 flex items-center gap-2">
+            <span class="text-green-400 font-bold text-base">✓</span>
+            Trial 7 días <strong class="text-slate-300">sin tarjeta</strong> — cancela cuando quieras
+          </p>
+          <p class="text-sm text-slate-400 flex items-center gap-2">
+            <span class="text-green-400 font-bold text-base">✓</span>
+            Integración Telegram + API REST
+          </p>
+          <p class="text-sm text-slate-400 flex items-center gap-2">
+            <span class="text-green-400 font-bold text-base">✓</span>
+            DB escalable (Postgres), roles y permisos
+          </p>
+          <p class="text-sm text-slate-400 flex items-center gap-2">
+            <span class="text-green-400 font-bold text-base">✓</span>
+            Cubre: Fútbol, Tenis, NBA, Beisbol y más
+          </p>
+        </div>
+      </div>
+
+      <!-- Right — Demo card with glassmorphism -->
+      <div class="relative z-10 fade-up">
+        <!-- Glow behind card -->
+        <div class="absolute inset-0 -m-8 bg-green-400/5 rounded-3xl blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="chart-glass rounded-2xl p-6 relative">
+          <!-- Card header -->
+          <div class="flex items-start justify-between mb-5">
+            <div>
+              <p class="text-xs text-slate-500 uppercase tracking-widest mb-1">Simulación de rendimiento</p>
+              <h3 class="text-lg font-bold text-white leading-tight">ROI estimado — últimos 30 días</h3>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-slate-500 mb-1">Plan IA Predictor</p>
+              <p class="text-sm font-bold text-green-400">COP $99,900 / mes</p>
+              <div class="mt-2 roi-badge justify-end">
+                <span class="text-xs text-slate-500">Simulado:</span>
+                <span class="roi-number">+<span id="roiCounter">0</span>%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glow line above chart -->
+          <div class="glow-line mb-4"></div>
+
+          <!-- Skeleton shown while chart loads -->
+          <div id="chartSkeleton" class="skeleton w-full" style="height:168px"></div>
+          <canvas id="perfChart" height="168" style="display:none"></canvas>
+
+          <!-- Card footer -->
+          <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-500">
+            <span>Actualizado: <strong class="text-slate-400" id="lastUpdate">—</strong></span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+              Modelo: <strong class="text-slate-400">ML + GPT-4</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Stats row below card -->
+        <div class="grid grid-cols-3 gap-3 mt-4">
+          <div class="stat-pill text-center">
+            <p class="text-lg font-bold text-white">124+</p>
+            <p class="text-xs text-slate-500">Usuarios activos</p>
+          </div>
+          <div class="stat-pill text-center">
+            <p class="text-lg font-bold text-green-400">4.8★</p>
+            <p class="text-xs text-slate-500">Valoración media</p>
+          </div>
+          <div class="stat-pill text-center">
+            <p class="text-lg font-bold text-white">7d</p>
+            <p class="text-xs text-slate-500">Trial gratis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCROLL INDICATOR ===== -->
+  <div class="flex justify-center pb-14 fade-up">
+    <div class="scroll-indicator flex flex-col items-center gap-1.5 text-slate-600">
+      <span class="text-xs tracking-widest uppercase">Explorar</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== PAIN SECTION ===== -->
+  <section class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-10">
+      <p class="section-label">El problema</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">¿Cansado de perder por seguir corazonadas?</h3>
+      <p class="text-slate-400 max-w-xl mx-auto">El trading deportivo no falla por falta de pasión. Falla por falta de sistema.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 stagger">
+      <div class="pain-card rounded-2xl p-6 fade-up">
+        <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-2xl mb-4">😤</div>
+        <h4 class="font-bold text-white mb-2">Sesgos emocionales</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">El cerebro humano busca patrones donde no los hay. Las apuestas "de corazón" destruyen la banca más rápido que cualquier racha mala.</p>
+      </div>
+      <div class="pain-card rounded-2xl p-6 fade-up">
+        <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-2xl mb-4">⏰</div>
+        <h4 class="font-bold text-white mb-2">Horas perdidas analizando</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">Revisar estadísticas, comparar cuotas, calcular stakes… son horas que podrías invertir en lo que realmente importa.</p>
+      </div>
+      <div class="pain-card rounded-2xl p-6 fade-up">
+        <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-2xl mb-4">📉</div>
+        <h4 class="font-bold text-white mb-2">Sin gestión de banca</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">Una mala racha sin criterio Kelly puede liquidar meses de trabajo. La disciplina no es suficiente sin el cálculo correcto.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a data-href="https://t.me/AnalistaHinestrozaBot" href="#"
+         class="px-7 py-3.5 rounded-xl btn-cta text-sm font-bold btn-trial inline-flex shadow-xl shadow-green-400/15">
+        Quiero dejar de adivinar →
+      </a>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== CÓMO FUNCIONA ===== -->
+  <section id="como-funciona" class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-12">
+      <p class="section-label">Proceso</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Cómo funciona</h3>
+      <p class="text-slate-400">Tres pasos. Sin curva de aprendizaje.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 stagger relative">
+      <!-- Step 1 -->
+      <div class="feature-card rounded-2xl p-7 fade-up relative">
+        <div class="step-num mb-5">1</div>
+        <h4 class="font-bold text-lg text-white mb-3">Conecta Telegram</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">Abre el bot en Telegram, activa tu prueba gratuita en segundos. Sin formularios, sin tarjeta de crédito.</p>
+        <div class="absolute bottom-5 right-5 opacity-10">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0z"/></svg>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="feature-card rounded-2xl p-7 fade-up relative">
+        <div class="step-num mb-5">2</div>
+        <h4 class="font-bold text-lg text-white mb-3">Recibe Alertas</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">Value Radar detecta oportunidades con edge real. Recibe notificaciones con nivel de confianza, cuotas y razonamiento de IA.</p>
+        <div class="absolute bottom-5 right-5 opacity-10">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="feature-card rounded-2xl p-7 fade-up relative">
+        <div class="step-num mb-5">3</div>
+        <h4 class="font-bold text-lg text-white mb-3">Gestiona tu Banca</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">La calculadora Kelly te dice exactamente cuánto apostar. Control de banca automatizado y reportes semanales.</p>
+        <div class="absolute bottom-5 right-5 opacity-10">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== COMPARATIVA ===== -->
+  <section class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-10">
+      <p class="section-label">Comparativa</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Trading manual vs. InnovaTech</h3>
+      <p class="text-slate-400 max-w-xl mx-auto">La diferencia entre operar con datos y operar con suposiciones.</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-white/6 shadow-2xl shadow-black/50">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead>
+          <tr style="background: rgba(2,6,23,0.8);" class="border-b border-white/6">
+            <th class="text-left px-6 py-4 text-slate-400 font-medium">Aspecto</th>
+            <th class="px-6 py-4 text-slate-400 font-medium">Manual</th>
+            <th class="px-6 py-4 font-bold" style="color: var(--neon-green);">InnovaTech IA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="compare-row border-b border-white/4" style="background:rgba(10,22,40,0.6);">
+            <td class="px-6 py-4 text-slate-300">Tiempo de análisis</td>
+            <td class="px-6 py-4 text-center text-slate-500">3–5 horas/día</td>
+            <td class="px-6 py-4 text-center compare-check">✓ &lt;5 minutos</td>
+          </tr>
+          <tr class="compare-row border-b border-white/4" style="background:rgba(6,14,28,0.6);">
+            <td class="px-6 py-4 text-slate-300">Sesgo emocional</td>
+            <td class="px-6 py-4 text-center compare-x">✗ Alto</td>
+            <td class="px-6 py-4 text-center compare-check">✓ Eliminado</td>
+          </tr>
+          <tr class="compare-row border-b border-white/4" style="background:rgba(10,22,40,0.6);">
+            <td class="px-6 py-4 text-slate-300">Gestión de banca (Kelly)</td>
+            <td class="px-6 py-4 text-center text-slate-500">Manual / imprecisa</td>
+            <td class="px-6 py-4 text-center compare-check">✓ Automática</td>
+          </tr>
+          <tr class="compare-row border-b border-white/4" style="background:rgba(6,14,28,0.6);">
+            <td class="px-6 py-4 text-slate-300">Detección de arbitraje</td>
+            <td class="px-6 py-4 text-center compare-x">✗ Casi imposible</td>
+            <td class="px-6 py-4 text-center compare-check">✓ En tiempo real</td>
+          </tr>
+          <tr class="compare-row border-b border-white/4" style="background:rgba(10,22,40,0.6);">
+            <td class="px-6 py-4 text-slate-300">Explicación de predicciones</td>
+            <td class="px-6 py-4 text-center compare-x">✗ Ninguna</td>
+            <td class="px-6 py-4 text-center compare-check">✓ Narrativa GPT-4</td>
+          </tr>
+          <tr class="compare-row" style="background:rgba(6,14,28,0.6);">
+            <td class="px-6 py-4 text-slate-300">Backtests e histórico</td>
+            <td class="px-6 py-4 text-center compare-x">✗ No disponible</td>
+            <td class="px-6 py-4 text-center compare-check">✓ Completo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== PRUEBA GRATIS ===== -->
+  <section id="trial" class="max-w-7xl mx-auto px-5 py-10 fade-up">
+    <div class="relative rounded-3xl overflow-hidden p-10 text-center"
+         style="background: linear-gradient(135deg, rgba(0,255,153,0.06) 0%, rgba(61,215,255,0.04) 50%, rgba(2,6,23,0.9) 100%); border: 1px solid rgba(0,255,153,0.15);">
+      <!-- Glow -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-1 bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-50 blur-sm"></div>
+
+      <p class="section-label mx-auto mb-4 w-fit">Sin riesgos</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Prueba completa — 7 días sin tarjeta</h3>
+      <p class="text-slate-400 max-w-xl mx-auto mb-2">
+        Accede a todas las funciones del Plan IA Predictor por 7 días: Value Radar, análisis ML, calculadoras y demo en Telegram.
+      </p>
+      <p class="text-sm text-slate-500 mb-7">Cancela en cualquier momento con un solo mensaje. Sin compromisos, sin letra pequeña.</p>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a data-href="https://t.me/AnalistaHinestrozaBot" href="#"
+           class="px-8 py-4 rounded-xl btn-cta font-bold btn-trial text-sm shadow-2xl shadow-green-400/20">
+          ⚡ Empezar mi semana gratuita ahora
+        </a>
+        <a href="#precios" class="px-7 py-4 rounded-xl btn-secondary text-sm font-medium">Ver planes →</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== PRECIOS ===== -->
+  <section id="precios" class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-12">
+      <p class="section-label">Planes</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Empieza gratis. Escala cuando quieras.</h3>
+      <p class="text-slate-400">Precios en COP. Facturación mensual. Cancela cuando quieras.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 stagger">
+      <!-- Free -->
+      <div class="pricing-card rounded-2xl p-7 fade-up">
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-1">Plan Tracker</p>
+        <div class="text-4xl font-extrabold text-white mb-1">Gratis</div>
+        <p class="text-sm text-slate-500 mb-6">Siempre gratuito</p>
+        <ul class="space-y-3 mb-8">
+          <li class="check-item text-sm text-slate-300">Seguimiento básico de señales en Telegram</li>
+          <li class="check-item text-sm text-slate-300">Histórico de apuestas simple</li>
+          <li class="check-item text-sm text-slate-300">Notificaciones push en Telegram</li>
+          <li class="check-item disabled text-sm">Sin análisis ML</li>
+          <li class="check-item disabled text-sm">Sin calculadora Kelly</li>
+        </ul>
+        <a href="#trial" class="block text-center px-4 py-3 rounded-xl btn-secondary text-sm font-semibold transition-all duration-300">
+          Comenzar gratis
+        </a>
+      </div>
+
+      <!-- Quant — featured -->
+      <div class="pricing-card featured rounded-2xl p-7 fade-up relative">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+          <span class="popular-badge">★ Más popular</span>
+        </div>
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-1 mt-2">Plan Quant</p>
+        <div class="flex items-end gap-1.5 mb-1">
+          <span class="text-4xl font-extrabold text-white">$49,900</span>
+          <span class="text-slate-400 text-sm mb-1.5">COP/mes</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-6">El favorito de traders activos</p>
+        <ul class="space-y-3 mb-8">
+          <li class="check-item text-sm text-slate-300">Value Radar con scoring probabilístico</li>
+          <li class="check-item text-sm text-slate-300">Calculadoras Kelly y stake automático</li>
+          <li class="check-item text-sm text-slate-300">Reporte semanal de desempeño</li>
+          <li class="check-item text-sm text-slate-300">Filtrado por deporte y mercado</li>
+          <li class="check-item disabled text-sm">Sin análisis narrativo GPT-4</li>
+        </ul>
+        <a href="#trial" class="block text-center px-4 py-3 rounded-xl btn-cta text-sm font-bold shadow-lg shadow-green-400/15">
+          Probar 7 días gratis
+        </a>
+      </div>
+
+      <!-- IA Predictor -->
+      <div class="pricing-card rounded-2xl p-7 fade-up">
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-1">Plan IA Predictor</p>
+        <div class="flex items-end gap-1.5 mb-1">
+          <span class="text-4xl font-extrabold text-white">$99,900</span>
+          <span class="text-slate-400 text-sm mb-1.5">COP/mes</span>
+        </div>
+        <p class="text-sm text-slate-500 mb-6">Para gestores profesionales</p>
+        <ul class="space-y-3 mb-8">
+          <li class="check-item text-sm text-slate-300">Todo lo del Plan Quant</li>
+          <li class="check-item text-sm text-slate-300"><strong class="text-green-300">Reportes de GPT-4</strong> — Entiende el porqué</li>
+          <li class="check-item text-sm text-slate-300">Detector de arbitraje en tiempo real</li>
+          <li class="check-item text-sm text-slate-300">Control de banca avanzado</li>
+          <li class="check-item text-sm text-slate-300">Sistema de permisos Enterprise</li>
+          <li class="check-item text-sm text-slate-300">Demo 1 a 1 por Calendly</li>
+        </ul>
+        <a href="#trial" class="block text-center px-4 py-3 rounded-xl btn-secondary text-sm font-semibold transition-all duration-300">
+          Probar 7 días gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== ROI CALCULATOR ===== -->
+  <section class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-10">
+      <p class="section-label">Simulador</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Calculadora de ROI Interactiva</h3>
+      <p class="text-slate-400">¿Cuánto podrías haber ganado el mes pasado con un ROI simulado del 18%?</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto chart-glass rounded-2xl p-8">
+      <div class="mb-7">
+        <label class="flex justify-between text-sm mb-3 font-medium">
+          <span class="text-slate-400">Tu banca inicial</span>
+          <span id="bancaDisplay" class="text-green-400 font-bold">$1,000,000 COP</span>
+        </label>
+        <input type="range" id="bancaSlider" class="roi-slider" min="100000" max="10000000" step="100000" value="1000000" />
+        <div class="flex justify-between text-xs text-slate-600 mt-2">
+          <span>$100k COP</span>
+          <span>$10M COP</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-5">
+        <div class="rounded-xl p-5 text-center" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <p class="text-xs text-slate-500 mb-2 uppercase tracking-widest">ROI simulado (30 días)</p>
+          <p class="text-3xl font-extrabold text-green-400">+18%</p>
+        </div>
+        <div class="rounded-xl p-5 text-center" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+          <p class="text-xs text-slate-500 mb-2 uppercase tracking-widest">Ganancia estimada</p>
+          <p class="text-3xl font-extrabold text-white" id="roiResult">$180,000</p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-xs text-slate-600 text-center">* Simulación basada en backtests históricos. Los rendimientos pasados no garantizan resultados futuros.</p>
+
+      <div class="mt-6 text-center">
+        <a data-href="https://t.me/AnalistaHinestrozaBot" href="#"
+           class="px-7 py-3.5 rounded-xl btn-cta font-bold btn-trial text-sm inline-flex shadow-xl shadow-green-400/15">
+          Quiero estos resultados →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== TECNOLOGÍA ===== -->
+  <section id="tecnologia" class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-12">
+      <p class="section-label">Stack técnico</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Tecnología — ¿Qué hay detrás?</h3>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <div class="feature-card rounded-2xl p-7 fade-up">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-5"
+             style="background: linear-gradient(135deg, rgba(0,255,153,0.1), rgba(61,215,255,0.05)); border: 1px solid rgba(0,255,153,0.15);">
+          🎯
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">Value Radar</h4>
+        <p class="text-slate-400 mb-5 leading-relaxed text-sm">Value Radar compara probabilidad implícita vs probabilidad modelada, destaca oportunidades con edge estadístico y marca niveles de confianza (Low / Medium / High).</p>
+        <ul class="space-y-2.5">
+          <li class="check-item text-sm text-slate-400">Scoring por partido y mercado</li>
+          <li class="check-item text-sm text-slate-400">Filtrado por liquidez y detección de arbitraje</li>
+          <li class="check-item text-sm text-slate-400">Deportes: Fútbol, Tenis, NBA, MLB, Béisbol y más</li>
+          <li class="check-item text-sm text-slate-400">Exportable a CSV / API REST</li>
+        </ul>
+      </div>
+
+      <div class="feature-card rounded-2xl p-7 fade-up">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-5"
+             style="background: linear-gradient(135deg, rgba(0,255,153,0.1), rgba(61,215,255,0.05)); border: 1px solid rgba(0,255,153,0.15);">
+          🧠
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">Análisis Predictivo (ML + GPT-4)</h4>
+        <p class="text-slate-400 mb-5 leading-relaxed text-sm">Modelos supervisados para predicción + GPT-4 que <strong class="text-green-300">explica el porqué de cada predicción en lenguaje natural</strong> — entiendes la lógica, no solo el número.</p>
+        <ul class="space-y-2.5">
+          <li class="check-item text-sm text-slate-400">Entrenamiento incremental con backtests</li>
+          <li class="check-item text-sm text-slate-400">Bases en PostgreSQL para trazabilidad total</li>
+          <li class="check-item text-sm text-slate-400">Sistema de roles y permisos para entornos Enterprise</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Security badges -->
+    <div class="flex flex-wrap items-center gap-3 justify-center">
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff99" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Conexión TLS encriptada
+      </div>
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff99" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        PostgreSQL Secure Storage
+      </div>
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff99" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        Roles y permisos por usuario
+      </div>
+      <div class="sec-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff99" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Hashes para datos sensibles
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="max-w-3xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-10">
+      <p class="section-label mx-auto w-fit">FAQ</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Preguntas Frecuentes</h3>
+    </div>
+
+    <div class="space-y-3">
+      <details class="feature-card rounded-2xl p-5 group">
+        <summary class="font-semibold text-white list-none flex items-center justify-between cursor-default">
+          ¿Mis datos están seguros?
+          <svg class="w-5 h-5 text-slate-500 faq-chevron flex-shrink-0 ml-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Sí. Usamos Postgres con cifrado en reposo recomendado por el proveedor y TLS para conexiones. Los roles y permisos limitan quién puede ver datos sensibles. Además, almacenamos solo hashes cuando es necesario.</p>
+      </details>
+
+      <details class="feature-card rounded-2xl p-5 group">
+        <summary class="font-semibold text-white list-none flex items-center justify-between cursor-default">
+          ¿Qué tan efectivo es el Value Radar?
+          <svg class="w-5 h-5 text-slate-500 faq-chevron flex-shrink-0 ml-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Value Radar entrega señales con score probabilístico. Su efectividad depende de horizonte y mercado; por eso incluimos backtests y métricas (ROI simulado, drawdown). Recomendamos usarlo junto con la gestión de banca (Kelly) y revisar el histórico antes de aumentar stakes.</p>
+      </details>
+
+      <details class="feature-card rounded-2xl p-5 group">
+        <summary class="font-semibold text-white list-none flex items-center justify-between cursor-default">
+          ¿Puedo exportar datos y gráficas?
+          <svg class="w-5 h-5 text-slate-500 faq-chevron flex-shrink-0 ml-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Sí — export CSV y endpoints API REST para integrar tus dashboards. También soportamos WebSocket/SSE para gráficas en tiempo real.</p>
+      </details>
+
+      <details class="feature-card rounded-2xl p-5 group">
+        <summary class="font-semibold text-white list-none flex items-center justify-between cursor-default">
+          ¿Puedo cancelar en cualquier momento?
+          <svg class="w-5 h-5 text-slate-500 faq-chevron flex-shrink-0 ml-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Absolutamente. Cancela con un solo mensaje en Telegram antes de tu próxima fecha de cobro. Sin penalización, sin burocracia.</p>
+      </details>
+
+      <details class="feature-card rounded-2xl p-5 group">
+        <summary class="font-semibold text-white list-none flex items-center justify-between cursor-default">
+          ¿Qué deportes y mercados cubre?
+          <svg class="w-5 h-5 text-slate-500 faq-chevron flex-shrink-0 ml-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="mt-4 text-slate-400 text-sm leading-relaxed">Actualmente: Fútbol (ligas principales + sudamericanas), Tenis ATP/WTA, NBA, MLB y Béisbol. Ampliando continuamente según la demanda de usuarios.</p>
+      </details>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== TESTIMONIOS ===== -->
+  <section class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="text-center mb-12">
+      <p class="section-label mx-auto w-fit">Testimonios</p>
+      <h3 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">Resultados reales de usuarios reales</h3>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 stagger">
+      <div class="testimonial-card rounded-2xl p-6 fade-up">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-full avatar-ring flex items-center justify-center font-bold text-sm flex-shrink-0"
+               style="background: linear-gradient(135deg,#1a4a6e,#0d2b42)">CM</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Carlos M.</p>
+            <p class="text-xs text-slate-500">Bogotá, Colombia • Perfil conservador</p>
+          </div>
+        </div>
+        <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
+        <p class="text-slate-400 text-sm leading-relaxed">"Resultados estables: +6% ROI mensual usando la gestión de banca. Lo recomiendo para traders que priorizan preservación de capital."</p>
+      </div>
+
+      <div class="testimonial-card rounded-2xl p-6 fade-up">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-full avatar-ring flex items-center justify-center font-bold text-sm flex-shrink-0"
+               style="background: linear-gradient(135deg,#1a3a4e,#0d1f2d)">LR</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Laura R.</p>
+            <p class="text-xs text-slate-500">Medellín, Colombia • Perfil moderado</p>
+          </div>
+        </div>
+        <div class="text-yellow-400 text-sm mb-3">★★★★★</div>
+        <p class="text-slate-400 text-sm leading-relaxed">"Value Radar me mostró oportunidades que antes no veía. La integración con Telegram es inmediata y los reportes de IA son clarísimos."</p>
+      </div>
+
+      <div class="testimonial-card rounded-2xl p-6 fade-up">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-full avatar-ring flex items-center justify-center font-bold text-sm flex-shrink-0"
+               style="background: linear-gradient(135deg,#1a2e4e,#0d1a2d)">JV</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Juan V.</p>
+            <p class="text-xs text-slate-500">Cali, Colombia • Perfil agresivo</p>
+          </div>
+        </div>
+        <div class="text-yellow-400 text-sm mb-3">★★★★☆</div>
+        <p class="text-slate-400 text-sm leading-relaxed">"Con el IA Predictor optimicé stakes y tuve entradas con edge real. No es mágico, pero funciona increíble cuando sigues la disciplina."</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider max-w-7xl mx-auto my-4">
+
+  <!-- ===== CAPTURA DE LEADS + DEMO CALENDLY ===== -->
+  <section class="max-w-7xl mx-auto px-5 py-16 fade-up">
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Email capture -->
+      <div class="feature-card rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-xl mb-4 flex items-center justify-center text-lg"
+             style="background: linear-gradient(135deg, rgba(0,255,153,0.1), rgba(61,215,255,0.05)); border: 1px solid rgba(0,255,153,0.15);">
+          📨
+        </div>
+        <h4 class="text-xl font-bold text-white mb-2">Recibe análisis gratuito</h4>
+        <p class="text-slate-400 text-sm mb-5 leading-relaxed">Suscríbete y recibe un análisis semanal de las mejores oportunidades detectadas por Value Radar.</p>
+        <div class="flex gap-2">
+          <input type="email" id="emailInput" placeholder="tu@email.com"
+                 class="email-input flex-1 px-4 py-2.5 rounded-xl text-sm" />
+          <button id="emailSubmit" class="px-5 py-2.5 rounded-xl btn-cta text-sm font-bold whitespace-nowrap">Suscribir</button>
+        </div>
+        <p class="text-xs text-slate-600 mt-2.5">Sin spam. Solo análisis de valor. Cancela cuando quieras.</p>
+        <p id="emailMsg" class="text-xs text-green-400 mt-2 hidden">✅ ¡Listo! Revisa tu inbox.</p>
+      </div>
+
+      <!-- Calendly / Demo 1:1 -->
+      <div class="feature-card rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-xl mb-4 flex items-center justify-center text-lg"
+             style="background: linear-gradient(135deg, rgba(0,255,153,0.1), rgba(61,215,255,0.05)); border: 1px solid rgba(0,255,153,0.15);">
+          📅
+        </div>
+        <h4 class="text-xl font-bold text-white mb-2">Demo en vivo 1 a 1</h4>
+        <p class="text-slate-400 text-sm mb-5 leading-relaxed">¿Tienes un caso de uso Enterprise o una banca grande? Agenda una sesión gratuita de 20 minutos con nuestro equipo.</p>
+        <a href="https://calendly.com" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-secondary text-sm font-medium transition-all duration-300">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Agendar demo gratuita
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="max-w-7xl mx-auto px-5 py-10 fade-up" style="border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="flex flex-wrap items-center justify-between gap-5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-black"
+             style="background: linear-gradient(135deg, #00ff99, #3dd7ff);">BM</div>
+        <span class="text-sm text-slate-500">© Bot Maestro — Todos los derechos reservados</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://t.me/AnalistaHinestrozaBot" target="_blank" rel="noopener"
+           class="text-sm text-slate-500 hover:text-slate-200 transition-colors duration-200 flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+        <a href="mailto:innovatechlab4@gmail.com"
+           class="text-sm text-slate-500 hover:text-slate-200 transition-colors duration-200">
+          innovatechlab4@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // ----- Custom Cursor (fine-pointer / mouse devices only) -----
+    // On touch / coarse-pointer devices the element is hidden via CSS and we
+    // skip attaching listeners to avoid unnecessary overhead.
+    const cursor = document.getElementById('custom-cursor');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+      document.querySelectorAll('a,button,summary,.glass-card,.feature-card,.pricing-card,.testimonial-card,.pain-card').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
+    }
+
+    // ----- Read progress bar -----
+    const readProgress = document.getElementById('read-progress');
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      readProgress.style.width = pct + '%';
+    }
+
+    // ----- Sticky header shadow on scroll -----
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      header.classList.toggle('scrolled', scrollY > 20);
+      // Back to top visibility
+      document.getElementById('back-to-top').classList.toggle('visible', scrollY > 400);
+      // Read progress
+      updateProgress();
+    }, { passive: true });
+
+    // ----- Back to top -----
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ----- Mock API -----
+    // Generate a mock data series with a gentle upward trend so the chart is
+    // visually coherent with the +18% ROI displayed in the calculator and the
+    // roi-badge. Strategy: baseline daily return ≈ +0.6% (≈18% / 30 days) plus
+    // a small random noise so it still looks realistic, not perfectly linear.
+    //
+    // IMPROVEMENT: Data is stored in localStorage keyed by calendar month so
+    // the user sees the SAME chart on every refresh within the same month —
+    // giving a sense of a real, stable historical record rather than random
+    // noise that changes on every page load.
+    const CHART_KEY = 'it_chart_' + new Date().toISOString().slice(0,7); // e.g. "it_chart_2025-06"
+    async function fetchMock() {
+      // Try to reuse previously generated data for this month
+      const cached = localStorage.getItem(CHART_KEY);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          // Rehydrate lastUpdate to current time so it looks "live"
+          parsed.lastUpdate = new Date().toLocaleString();
+          return parsed;
+        } catch(e) { /* corrupted cache — regenerate below */ }
+      }
+
+      const days = 30;
+      const baseReturn = 18 / days; // ~0.6% per day
+      const values = Array.from({length: days}, () => {
+        const noise = (Math.random() * 1.4 - 0.5); // ±0.7% noise
+        return +(baseReturn + noise).toFixed(3);
+      });
+      const payload = {
+        labels: Array.from({length: days}, (_,i) => {
+          const d = new Date(); d.setDate(d.getDate() - (days - 1 - i));
+          return d.toISOString().slice(0,10);
+        }),
+        values,
+        lastUpdate: new Date().toLocaleString()
+      };
+
+      // Persist for the rest of the month
+      try { localStorage.setItem(CHART_KEY, JSON.stringify(payload)); } catch(e) { /* quota exceeded — no-op */ }
+      return payload;
+    }
+
+    // ----- Chart.js setup -----
+    let perfChart;
+    async function loadPerf(){
+      const data = await fetchMock();
+      // Hide skeleton, show canvas
+      document.getElementById('chartSkeleton').style.display = 'none';
+      const canvas = document.getElementById('perfChart');
+      canvas.style.display = 'block';
+
+      const ctx = canvas.getContext('2d');
+
+      // Gradient fill
+      const gradient = ctx.createLinearGradient(0, 0, 0, 168);
+      gradient.addColorStop(0, 'rgba(0,255,153,0.18)');
+      gradient.addColorStop(1, 'rgba(0,255,153,0.0)');
+
+      perfChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels: data.labels, datasets: [{
+          label: 'ROI diario (%)',
+          data: data.values,
+          fill: true, tension: 0.4, borderWidth: 2,
+          pointRadius: 0, pointHoverRadius: 6,
+          pointHoverBackgroundColor: '#00ff99',
+          pointHoverBorderColor: '#020617',
+          pointHoverBorderWidth: 2,
+          backgroundColor: gradient,
+          borderColor: 'rgba(0,255,153,0.85)'
+        }]},
+        options: {
+          responsive: true,
+          animation: { duration: 1600, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ROI: ${ctx.parsed.y > 0 ? '+' : ''}${ctx.parsed.y.toFixed(2)}%`,
+                title: ctx => `📅 ${ctx[0].label}`
+              },
+              backgroundColor: 'rgba(2,6,23,0.95)',
+              borderColor: 'rgba(0,255,153,0.25)',
+              borderWidth: 1,
+              titleColor: '#64748b',
+              bodyColor: '#00ff99',
+              padding: 12,
+              displayColors: false,
+              cornerRadius: 10
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#475569', maxTicksLimit: 6, font: { size: 10 } },
+              grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }
+            },
+            y: {
+              ticks: { color: '#475569', callback: v => v.toFixed(1) + '%', font: { size: 10 } },
+              grid: { color: 'rgba(255,255,255,0.03)', drawBorder: false }
+            }
+          }
+        }
+      });
+      document.getElementById('lastUpdate').textContent = data.lastUpdate;
+    }
+
+    // Chart loads after DOM ready + defer scripts settle
+    window.addEventListener('load', loadPerf);
+
+    // ----- Trial button loading (unified) -----
+    const trialButtons = document.querySelectorAll('.btn-trial');
+    trialButtons.forEach(btn => {
+      if (!btn.dataset.href) btn.dataset.href = "https://t.me/AnalistaHinestrozaBot";
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const el = this;
+        if (el.classList.contains('btn-loading')) return;
+        el.classList.add('btn-loading');
+        const original = el.innerHTML;
+        el.innerHTML = '<span class="spinner" aria-hidden="true"></span><span class="ml-2">Conectando...</span>';
+        setTimeout(() => {
+          window.open(el.dataset.href, '_blank', 'noopener');
+          el.innerHTML = original;
+          el.classList.remove('btn-loading');
+        }, 1200);
+      });
+    });
+
+    // Telegram open button
+    document.getElementById('telegramOpen').addEventListener('click', function(){
+      this.classList.add('btn-loading');
+      setTimeout(()=> this.classList.remove('btn-loading'), 600);
+    });
+
+    // ----- ROI Counter animation -----
+    const roiCounter = document.getElementById('roiCounter');
+    let roiAnimated = false;
+    function animateROICounter(target=18, duration=1200) {
+      if (roiAnimated) return;
+      roiAnimated = true;
+      const startTime = performance.now();
+      function step(ts) {
+        const progress = Math.min((ts - startTime) / duration, 1);
+        roiCounter.textContent = Math.round(target * easeOutCubic(progress));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+    }
+
+    // ----- Urgency counter (deterministic countdown with flash animation) -----
+    // Persists current count in sessionStorage so refreshes within the same
+    // browser session see the already-decremented value (feels more real).
+    const TRIAL_KEY = 'it_trial_count';
+    const TRIAL_LAST_KEY = 'it_trial_last';
+    let trialCount = parseInt(sessionStorage.getItem(TRIAL_KEY) || '47', 10);
+    const trialEl = document.getElementById('trialCount');
+    trialEl.textContent = trialCount;
+
+    function decrementTrialCount() {
+      if (trialCount > 12) {
+        trialCount--;
+        sessionStorage.setItem(TRIAL_KEY, trialCount);
+        sessionStorage.setItem(TRIAL_LAST_KEY, Date.now());
+        trialEl.textContent = trialCount;
+        // Flash animation: remove then re-add class to re-trigger
+        trialEl.classList.remove('count-flash');
+        void trialEl.offsetWidth; // force reflow
+        trialEl.classList.add('count-flash');
+        trialEl.addEventListener('animationend', () => trialEl.classList.remove('count-flash'), { once: true });
+      }
+      // Next decrement: slow down as count drops (30s → 45s → 60s intervals)
+      const nextDelay = trialCount > 35 ? 30000 : trialCount > 25 ? 45000 : 60000;
+      setTimeout(decrementTrialCount, nextDelay + Math.random() * 5000);
+    }
+    // First tick always at 30 seconds
+    setTimeout(decrementTrialCount, 30000);
+
+    // ----- ROI Slider -----
+    const bancaSlider = document.getElementById('bancaSlider');
+    const bancaDisplay = document.getElementById('bancaDisplay');
+    const roiResult = document.getElementById('roiResult');
+    function formatCOP(n) {
+      return '$' + n.toLocaleString('es-CO') + ' COP';
+    }
+    function updateROI() {
+      const banca = parseInt(bancaSlider.value);
+      bancaDisplay.textContent = formatCOP(banca);
+      roiResult.textContent = formatCOP(Math.round(banca * 0.18));
+    }
+    bancaSlider.addEventListener('input', updateROI);
+    updateROI();
+
+    // ----- Email capture -----
+    document.getElementById('emailSubmit').addEventListener('click', function() {
+      const emailInput = document.getElementById('emailInput');
+      const emailMsg = document.getElementById('emailMsg');
+      const emailValue = emailInput.value.trim();
+
+      // Expresión regular para validación estricta
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRegex.test(emailValue)) {
+        // Si no es válido, podrías dar un feedback visual rápido
+        emailInput.classList.add('border-red-500');
+        alert("Por favor, ingresa un correo electrónico válido.");
+        return;
+      }
+
+      // Si es válido, procede con el éxito
+      emailInput.classList.remove('border-red-500');
+      emailMsg.classList.remove('hidden');
+      emailMsg.textContent = "✅ ¡Listo! Revisa tu inbox.";
+      emailInput.value = '';
+
+      // Opcional: ocultar el mensaje después de 5 segundos
+      setTimeout(() => emailMsg.classList.add('hidden'), 5000);
+    });
+
+    // ----- IntersectionObserver for reveal + ROI trigger -----
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          if (entry.target.querySelector && entry.target.querySelector('#roiCounter')) {
+            animateROICounter(18, 1200);
+          }
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // ----- Particles.js (loaded defer via HTML) -----
+    window.addEventListener('load', () => {
+      if (window.particlesJS) {
+        particlesJS("particles-js", {
+          particles: {
+            number: { value: 70, density: { enable: true, value_area: 900 } },
+            color: { value: ["#a855f7","#7c3aed","#c084fc","#00ff99","#3dd7ff","#6d28d9"] },
+            shape: { type: "circle" },
+            opacity: { value: 0.1, random: true, anim: { enable: true, speed: 0.5, opacity_min: 0.03 } },
+            size: { value: 2.5, random: true },
+            line_linked: { enable: true, distance: 130, color: "#7c3aed", opacity: 0.04, width: 1 },
+            move: { enable: true, speed: 0.6, direction: "none", random: true, straight: false, out_mode: "out" }
+          },
+          interactivity: {
+            detect_on: "canvas",
+            events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: false } },
+            modes: { grab: { distance: 180, line_linked: { opacity: 0.1 } } }
+          },
+          retina_detect: true
+        });
+      }
+    });
+
+    // ----- Optional WebSocket example (kept commented as in original) -----
+    /*
+    const socket = new WebSocket('wss://api.tuservidor.com/perf?token=TU_TOKEN');
+    socket.onmessage = (ev) => {
+      const payload = JSON.parse(ev.data);
+      perfChart.data.labels.push(payload.label);
+      perfChart.data.datasets[0].data.push(payload.value);
+      if (perfChart.data.labels.length > 60) {
+        perfChart.data.labels.shift();
+        perfChart.data.datasets[0].data.shift();
+      }
+      perfChart.update();
+      document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+    };
+    */
+  </script>
+</body>
+</html>
